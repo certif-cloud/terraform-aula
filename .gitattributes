@@ -1,0 +1,10 @@
+# Finales de línea: LF siempre dentro del repositorio
+* text=auto eol=lf
+
+# Binarios: que Git no los toque
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.docx binary
+*.pptx binary
+*.zip  binary

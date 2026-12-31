@@ -1,17 +1,17 @@
-resource "aws_vpc" "vpc_clase" {
-  cidr_block = var.vpc_cidr
+resource "aws_vpc" "principal" {
+  cidr_block = var.cidr_vpc
 
   tags = {
-    Name = var.vpc_name
+    Name = "vpc-principal-${var.nombre_alumno}"
   }
 }
 
-resource "aws_subnet" "subred_publica" {
-  vpc_id            = aws_vpc.vpc_clase.id
-  cidr_block        = var.subnet_cidr
-  availability_zone = var.availability_zone
+resource "aws_subnet" "publica" {
+  vpc_id            = aws_vpc.principal.id
+  cidr_block        = var.cidr_subred
+  availability_zone = var.zona_disponibilidad
 
   tags = {
-    Name = var.subnet_name
+    Name = "subred-publica-${var.nombre_alumno}"
   }
 }

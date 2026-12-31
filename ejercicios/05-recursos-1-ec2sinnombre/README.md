@@ -103,7 +103,7 @@ resource "aws_instance" "ejemplo" {
    - Escribe `yes` cuando Terraform te lo pida.
    - Al terminar, Terraform mostrará los **outputs** (si los hubiera) y confirmará que los recursos se han creado.
 
-7. **(Comprobación opcional)**: ve a la consola de AWS → EC2 → Instances y verifica que la instancia está **running** en `us-east-1`.
+7. **Comprueba el resultado**: antes de destruir nada, haz las comprobaciones del apartado 7️⃣.
 
 8. **Destruye los recursos** cuando termines (para no generar costes):
    ```bash
@@ -113,7 +113,35 @@ resource "aws_instance" "ejemplo" {
 
 > ⚠️ **Costes**: aunque este ejemplo es mínimo, crear recursos en AWS puede generar costes. Destruye la infraestructura al finalizar la práctica.
 
-## 7️⃣ Posibles mejoras / ampliaciones (muy didáctico)
+## 7️⃣ Comprobaciones del ejercicio
+
+Haz estas comprobaciones **con la instancia todavía creada**, antes del `terraform destroy`.
+
+1. **La instancia existe.** Consola de AWS → EC2 → Instancias. Asegúrate de estar en la región **N. Virginia (`us-east-1`)**: la consola filtra por región, y si estás en otra no verás nada aunque el `apply` haya ido bien.
+
+2. **La instancia no tiene nombre.** En el listado, la columna **Name** aparece **vacía**. Eso es justo lo que demuestra este ejercicio: hemos creado una instancia sin etiquetarla. En `05-recursos-2` se añade la etiqueta y la diferencia se ve de un vistazo.
+
+3. **`ejemplo` no aparece por ninguna parte en AWS.** Ejecuta:
+   ```bash
+   terraform state list
+   ```
+   Responde `aws_instance.ejemplo`. Ese nombre es **local de Terraform**: vive en el código y en el estado, y AWS no lo conoce. Lo que rellenaría la columna Name de la consola es la etiqueta `Name`, que aquí no hemos puesto. Es la confusión más habitual al empezar.
+
+4. **Los datos coinciden.** Compara lo que ves en la consola con lo que dice Terraform:
+   ```bash
+   terraform show
+   ```
+   El tipo tiene que ser `t3.micro` y la AMI, la misma que escribiste en el `main.tf`.
+
+5. **El despliegue es idempotente.** Vuelve a lanzar:
+   ```bash
+   terraform plan
+   ```
+   Tiene que responder **`No changes`**. Si propone cambios, la realidad no coincide con el código y hay que averiguar por qué.
+
+6. **No queda nada encendido.** Después del `terraform destroy`, vuelve a la consola y comprueba que la instancia figura como `terminated`.
+
+## 8️⃣ Posibles mejoras / ampliaciones (muy didáctico)
 Estas ideas ayudan a progresar desde el ejemplo mínimo hacia mejores prácticas de IaC. Se proponen en orden creciente de complejidad.
 
 1. **Variables y `terraform.tfvars`**  

@@ -14,7 +14,7 @@ provider "aws" {
 }
 
 # Creación de una instancia EC2 en AWS
-resource "aws_instance" "ejemplo" {
+resource "aws_instance" "servidor" {
   ami           = "ami-0a0081a88111d4715" # Ubuntu Server 26.04 LTS (HVM), SSD Volume Type
   instance_type = "t3.micro"
 }

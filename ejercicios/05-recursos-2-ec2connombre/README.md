@@ -30,7 +30,7 @@ Los bloques `terraform` y `provider` son idénticos a los del ejercicio anterior
 
 ```hcl
 # Creación de una instancia EC2 en AWS
-resource "aws_instance" "ejemplo" {
+resource "aws_instance" "servidor" {
   ami           = "ami-0a0081a88111d4715" # Ubuntu Server 26.04 LTS (HVM), SSD Volume Type
   instance_type = "t3.micro"
 
@@ -43,7 +43,7 @@ resource "aws_instance" "ejemplo" {
 - **`tags`**: un mapa de pares clave-valor que se adjunta al recurso en AWS. No cambia en nada el comportamiento de la máquina: es **metadato**, y sirve para localizar recursos, repartir costes y aplicar políticas.
 - **`Name`**: una etiqueta como cualquier otra, salvo que la consola de AWS la trata de forma especial y la muestra en la columna **Name** de los listados. Por eso la instancia del ejercicio anterior aparecía en blanco: no es que no tuviera nombre, es que no tenía esta etiqueta.
 
-> ⚠️ **No confundas dos cosas distintas.** En `resource "aws_instance" "ejemplo"`, la palabra `ejemplo` es el **nombre local de Terraform**: solo existe en tu código y en tu fichero de estado, y AWS no lo conoce. Lo que viaja a AWS es la etiqueta `Name`. Son independientes: puedes cambiar una sin tocar la otra.
+> ⚠️ **No confundas dos cosas distintas.** En `resource "aws_instance" "servidor"`, la palabra `servidor` es el **nombre local de Terraform**: solo existe en tu código y en tu fichero de estado, y AWS no lo conoce. Lo que viaja a AWS es la etiqueta `Name`. Son independientes: puedes cambiar una sin tocar la otra.
 
 ## 6️⃣ Cómo ejecutar el proyecto (paso a paso)
 
@@ -61,7 +61,7 @@ resource "aws_instance" "ejemplo" {
    ```bash
    terraform plan
    ```
-   Revisa que va a crear **1 recurso**: `aws_instance.ejemplo`.
+   Revisa que va a crear **1 recurso**: `aws_instance.servidor`.
 
 4. **Aplica el plan**:
    ```bash
@@ -89,7 +89,7 @@ Haz estas comprobaciones **con la instancia todavía creada**, antes del `terraf
    ```bash
    terraform state list
    ```
-   Sigue respondiendo `aws_instance.ejemplo`, igual que en el ejercicio anterior. Busca `ejemplo` en la consola: no está en ninguna parte. Lo único que ha cambiado en AWS es la etiqueta.
+   Sigue respondiendo `aws_instance.servidor`, igual que en el ejercicio anterior. Busca `servidor` en la consola: no está en ninguna parte. Lo único que ha cambiado en AWS es la etiqueta.
 
 3. **Las etiquetas se modifican sin recrear la máquina.** Cambia el valor de `Name` en el `main.tf`, por ejemplo a `"ec2-renombrada"`, y lanza:
    ```bash

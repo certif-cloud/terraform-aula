@@ -60,12 +60,12 @@ provider "aws" {
 
 ```hcl
 # Creación de una instancia EC2 en AWS
-resource "aws_instance" "ejemplo" {
+resource "aws_instance" "servidor" {
   ami           = "ami-0a0081a88111d4715" # Ubuntu Server 26.04 LTS (HVM), SSD Volume Type
   instance_type = "t3.micro"
 }
 ```
-- **`resource "aws_instance" "ejemplo"`**: define una instancia EC2. El nombre local es `ejemplo`.
+- **`resource "aws_instance" "servidor"`**: define una instancia EC2. El nombre local es `servidor`.
 - **`ami`**: ID de la imagen del sistema operativo a lanzar. **Importante**: los AMI cambian con el tiempo y por región. Este ID está fijado para `us-east-1`.
 - **`instance_type`**: tamaño de la instancia. `t3.micro` es uno de los tipos permitidos en el Learner Lab. Ojo: en el Learner Lab no hay capa gratuita, hay un presupuesto en créditos que se consume mientras la instancia está encendida.
 
@@ -94,7 +94,7 @@ resource "aws_instance" "ejemplo" {
    ```bash
    terraform plan
    ```
-   Revisa que va a crear **1 recurso** `aws_instance.ejemplo`.
+   Revisa que va a crear **1 recurso** `aws_instance.servidor`.
 
 6. **Aplica el plan (despliegue)**:
    ```bash
@@ -121,11 +121,11 @@ Haz estas comprobaciones **con la instancia todavía creada**, antes del `terraf
 
 2. **La instancia no tiene nombre.** En el listado, la columna **Name** aparece **vacía**. Eso es justo lo que demuestra este ejercicio: hemos creado una instancia sin etiquetarla. En `05-recursos-2` se añade la etiqueta y la diferencia se ve de un vistazo.
 
-3. **`ejemplo` no aparece por ninguna parte en AWS.** Ejecuta:
+3. **`servidor` no aparece por ninguna parte en AWS.** Ejecuta:
    ```bash
    terraform state list
    ```
-   Responde `aws_instance.ejemplo`. Ese nombre es **local de Terraform**: vive en el código y en el estado, y AWS no lo conoce. Lo que rellenaría la columna Name de la consola es la etiqueta `Name`, que aquí no hemos puesto. Es la confusión más habitual al empezar.
+   Responde `aws_instance.servidor`. Ese nombre es **local de Terraform**: vive en el código y en el estado, y AWS no lo conoce. Lo que rellenaría la columna Name de la consola es la etiqueta `Name`, que aquí no hemos puesto. Es la confusión más habitual al empezar.
 
 4. **Los datos coinciden.** Compara lo que ves en la consola con lo que dice Terraform:
    ```bash

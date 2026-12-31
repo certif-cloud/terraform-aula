@@ -2,22 +2,20 @@ terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 5.0"
+      version = "~> 6.0"
     }
   }
 }
 /*
-Bloque provider (configuración de AWS). 
+Bloque provider (configuración de AWS).
 Aquí defines:
 -- Perfil AWS CLI.
 -- Región.
-RECUERDA: 
-1. El perfil debe estar configurado previamente en tu AWS CLI (archivo ~/.aws/credentials).
-2. Crea un perfil por cada laboratorio de AWS Academy para evitar conflictos según el proyecto en el que trabajes.
+RECUERDA: El perfil debe estar configurado previamente en tu AWS CLI (archivo ~/.aws/credentials).
 */
 
 provider "aws" {
-  profile = "awsacademy-151777"
+  profile = "awsacademy-terraform"
   region  = "us-east-1"
 }
 

@@ -7,7 +7,7 @@
 ## 2️⃣ Descripción del proyecto
 Este repositorio contiene un ejemplo **mínimo y didáctico** de Terraform para desplegar una instancia **Amazon EC2** en **AWS**. Está pensado para introducir a alumnado del módulo de Computación en la Nube a la **Infraestructura como Código (IaC)** con un caso simple, entendible y reproducible en el aula.
 
-> **Qué hace exactamente**: crea una instancia EC2 tipo `t3.micro` en la región `us-east-1` usando un AMI público concreto.
+> **Qué hace exactamente**: crea una instancia EC2 tipo `t3.micro` con **Ubuntu Server 26.04 LTS** en la región `us-east-1`, usando un ID de AMI escrito a mano.
 
 ## 3️⃣ Requisitos previos
 - **Cuenta de AWS** con permisos para crear recursos EC2 (instancias, claves, etc.).
@@ -21,7 +21,7 @@ Este repositorio contiene un ejemplo **mínimo y didáctico** de Terraform para 
   aws --version
   ```
 
-> 💡 En este ejemplo se usa el perfil `awsacademy-CN2526-1TRIM-2`. Puedes cambiarlo por el tuyo o eliminar la línea `profile` para que use las credenciales por defecto.
+> 💡 Este ejemplo usa el perfil `awsacademy-terraform`, que es el que utiliza **todo el curso**. Si no lo tienes configurado, revisa `00-entorno/README.md`.
 
 ## 4️⃣ Estructura del proyecto
 ```
@@ -34,40 +34,40 @@ Este repositorio contiene un ejemplo **mínimo y didáctico** de Terraform para 
 A continuación, el contenido del archivo `main.tf` comentado por bloques:
 
 ```hcl
-# Bloque terraform para definir el proveedor AWS. 
+# Bloque terraform para definir el proveedor AWS.
 terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 5.0"
+      version = "~> 6.0"
     }
   }
 }
 ```
 - **`terraform.required_providers`**: indica que usaremos el proveedor oficial de AWS de HashiCorp.
-- **`version = "~> 5.0"`**: permite cualquier versión `5.x` compatible (protege de cambios mayores rompientes).
+- **`version = "~> 6.0"`**: permite cualquier versión `6.x` compatible (protege de cambios mayores rompientes).
 
 ```hcl
-# Configure the AWS provider
+# Configuración del proveedor AWS
 provider "aws" {
-  profile = "awsacademy-CN2526-1TRIM-2"
+  profile = "awsacademy-terraform"
   region  = "us-east-1"
 }
 ```
 - **`provider "aws"`**: configura cómo Terraform se conecta a AWS.
-- **`profile`**: nombre del perfil de credenciales de AWS CLI en tu equipo (ajústalo a tu caso, o elimínalo para usar el perfil por defecto).
+- **`profile`**: nombre del perfil de credenciales de AWS CLI en tu equipo. En este curso siempre es `awsacademy-terraform`.
 - **`region`**: región de AWS donde se crearán los recursos (aquí, **N. Virginia** `us-east-1`).
 
 ```hcl
-# Create an EC2 instance
-resource "aws_instance" "example" {
-  ami           = "ami-0ecb62995f68bb549"
+# Creación de una instancia EC2 en AWS
+resource "aws_instance" "ejemplo" {
+  ami           = "ami-0a0081a88111d4715" # Ubuntu Server 26.04 LTS (HVM), SSD Volume Type
   instance_type = "t3.micro"
 }
 ```
-- **`resource "aws_instance" "example"`**: define una instancia EC2. El nombre local es `example`.
+- **`resource "aws_instance" "ejemplo"`**: define una instancia EC2. El nombre local es `ejemplo`.
 - **`ami`**: ID de la imagen del sistema operativo a lanzar. **Importante**: los AMI cambian con el tiempo y por región. Este ID está fijado para `us-east-1`.
-- **`instance_type`**: tamaño de la instancia. `t3.micro` suele entrar en **capa gratuita** en muchas cuentas educativas (verifica límites en tu cuenta).
+- **`instance_type`**: tamaño de la instancia. `t3.micro` es uno de los tipos permitidos en el Learner Lab. Ojo: en el Learner Lab no hay capa gratuita, hay un presupuesto en créditos que se consume mientras la instancia está encendida.
 
 ## 6️⃣ Cómo ejecutar el proyecto (paso a paso)
 > Estos pasos asumen que ya tienes credenciales de AWS configuradas y acceso a la región `us-east-1`.
@@ -78,7 +78,7 @@ resource "aws_instance" "example" {
    cd <carpeta-del-repo>
    ```
 
-2. **(Opcional) Ajusta el perfil y la región** en `main.tf` si no usas `awsacademy-CN2526-1TRIM-2` o si trabajas en otra región.
+2. **(Opcional) Ajusta el perfil y la región** en `main.tf` si trabajas en otra región.
 
 3. **Inicializa Terraform** (descarga el proveedor de AWS):
    ```bash
@@ -94,7 +94,7 @@ resource "aws_instance" "example" {
    ```bash
    terraform plan
    ```
-   Revisa que va a crear **1 recurso** `aws_instance.example`.
+   Revisa que va a crear **1 recurso** `aws_instance.ejemplo`.
 
 6. **Aplica el plan (despliegue)**:
    ```bash
@@ -113,7 +113,7 @@ resource "aws_instance" "example" {
 
 > ⚠️ **Costes**: aunque este ejemplo es mínimo, crear recursos en AWS puede generar costes. Destruye la infraestructura al finalizar la práctica.
 
-## 8️⃣ Posibles mejoras / ampliaciones (muy didáctico)
+## 7️⃣ Posibles mejoras / ampliaciones (muy didáctico)
 Estas ideas ayudan a progresar desde el ejemplo mínimo hacia mejores prácticas de IaC. Se proponen en orden creciente de complejidad.
 
 1. **Variables y `terraform.tfvars`**  
@@ -128,12 +128,17 @@ Estas ideas ayudan a progresar desde el ejemplo mínimo hacia mejores prácticas
 
 ## 🧪 Actividades sugeridas para clase
 - Cambia el `instance_type` y observa el nuevo `plan`.
-- Añade una etiqueta `Name = "tf-ec2-alumno-<tu_nombre>"` y verifica en la consola. 
+- Añade una etiqueta `Name = "ec2-minima-<tu_nombre>"` y verifica en la consola. 
 - Prueba a destruir y volver a crear la instancia cambiando el AMI.
 
 ## ❓ Resolución de problemas (FAQ)
-- **`InvalidAMIID.NotFound`**: el AMI no existe en tu región. Cambia la región o el AMI.  
-- **Autenticación fallida**: revisa `aws configure list` o el `profile` usado.  
+- **`InvalidAMIID.NotFound`**: el AMI no existe en tu región, o el ID ha quedado obsoleto. Para obtener el ID actual de Ubuntu 26.04 LTS en `us-east-1`:
+  ```bash
+  aws ssm get-parameter --profile awsacademy-terraform --region us-east-1 \
+    --name /aws/service/canonical/ubuntu/server/26.04/stable/current/amd64/hvm/ebs-gp3/ami-id \
+    --query Parameter.Value --output text
+  ```
+- **Autenticación fallida**: revisa `aws configure list` o el `profile` usado. En el Learner Lab las credenciales caducan con la sesión; hay que volver a copiarlas.
 - **`InsufficientInstanceCapacity`**: el tipo no está disponible temporalmente; prueba otro `instance_type` o zona de disponibilidad.
 
 ## 🔒 Buenas prácticas mínimas
